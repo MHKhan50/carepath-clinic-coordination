@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "CarePath: care-gap lists from CSV and FHIR R4 with a reader cross-check"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Hussain
+    given-names: Muzammal
+    orcid: "https://orcid.org/0009-0001-2570-5686"
+version: 0.1.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/MHKhan50/carepath-clinic-coordination"

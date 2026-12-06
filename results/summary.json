@@ -1,0 +1,59 @@
+{
+ "reference_date": "2021-11-19",
+ "patients_csv": 1163,
+ "patients_fhir": 555,
+ "alive_on_reference": 1000,
+ "rules": {
+  "diabetes_hba1c": {
+   "applies": 60,
+   "gap_open": 5,
+   "gap_rate": 0.08333333333333333
+  },
+  "hypertension_bp": {
+   "applies": 252,
+   "gap_open": 3,
+   "gap_rate": 0.011904761904761904
+  },
+  "flu_65": {
+   "applies": 156,
+   "gap_open": 16,
+   "gap_rate": 0.10256410256410256
+  }
+ },
+ "fhir_with_components": {
+  "patients_compared": 555,
+  "applies_in_both": {
+   "diabetes_hba1c": 27,
+   "hypertension_bp": 129,
+   "flu_65": 68
+  },
+  "disagreements": {
+   "diabetes_hba1c": 0,
+   "hypertension_bp": 0,
+   "flu_65": 0
+  },
+  "false_gaps_vs_csv": {
+   "diabetes_hba1c": 0,
+   "hypertension_bp": 0,
+   "flu_65": 0
+  }
+ },
+ "fhir_code_only": {
+  "patients_compared": 555,
+  "applies_in_both": {
+   "diabetes_hba1c": 27,
+   "hypertension_bp": 129,
+   "flu_65": 68
+  },
+  "disagreements": {
+   "diabetes_hba1c": 0,
+   "hypertension_bp": 126,
+   "flu_65": 0
+  },
+  "false_gaps_vs_csv": {
+   "diabetes_hba1c": 0,
+   "hypertension_bp": 126,
+   "flu_65": 0
+  }
+ }
+}
