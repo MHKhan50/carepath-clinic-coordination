@@ -6,3 +6,7 @@ requires-python = ">=3.9"
 dependencies = []
 license = {text = "MIT"}
 authors = [{name = "Muzammal Hussain"}]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
