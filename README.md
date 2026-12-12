@@ -1,5 +1,7 @@
 # CarePath: Care-Gap Lists for Clinic Coordination
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128643.svg)](https://doi.org/10.5281/zenodo.25128643)
+
 **A clinic coordinator needs a list of patients who are due something: a diabetes blood test, a blood-pressure check,
 a flu vaccine. Does the list depend on which export of the same records you read?**
 
