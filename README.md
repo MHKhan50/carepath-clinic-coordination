@@ -35,6 +35,8 @@ reference date:
 | hypertension_bp | 252 | 3 | 1.2% |
 | flu_65 | 156 | 16 | 10.3% |
 
+![Open care gaps by rule](figures/care_gaps.png)
+
 **Agreement between readers (555 patients in both exports)**
 
 | FHIR reader | diabetes_hba1c | hypertension_bp | flu_65 |
