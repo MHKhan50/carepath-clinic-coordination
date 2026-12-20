@@ -1,6 +1,7 @@
 """Two independent readers of the same Synthea patients: the CSV export and FHIR R4 bundles.
 In FHIR, systolic pressure is a component of the blood-pressure panel (LOINC 85354-9), not an Observation of its
 own; `components=False` reproduces a reader that only looks at Observation.code."""
+
 from __future__ import annotations
 
 import csv
@@ -18,7 +19,10 @@ def d(s: Optional[str]) -> Optional[date]:
 
 def read_csv(folder: str) -> Dict[str, Record]:
     f = Path(folder)
-    recs = {r["Id"]: Record(birth=d(r["BIRTHDATE"]), death=d(r["DEATHDATE"])) for r in csv.DictReader(open(f / "patients.csv"))}
+    recs = {
+        r["Id"]: Record(birth=d(r["BIRTHDATE"]), death=d(r["DEATHDATE"]))
+        for r in csv.DictReader(open(f / "patients.csv"))
+    }
     for r in csv.DictReader(open(f / "conditions.csv")):
         recs[r["PATIENT"]].conditions.append((r["CODE"], d(r["START"]), d(r["STOP"])))
     for r in csv.DictReader(open(f / "observations.csv")):

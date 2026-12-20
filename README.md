@@ -1,5 +1,7 @@
 # CarePath: Care-Gap Lists for Clinic Coordination
 
+[![CI](https://github.com/MHKhan50/carepath-clinic-coordination/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/carepath-clinic-coordination/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128643.svg)](https://doi.org/10.5281/zenodo.25128643)
 
 **A clinic coordinator needs a list of patients who are due something: a diabetes blood test, a blood-pressure check,
@@ -71,6 +73,16 @@ Output: `results/summary.json`.
 
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. Synthea data: Apache 2.0.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 
