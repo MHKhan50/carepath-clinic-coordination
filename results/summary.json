@@ -1,7 +1,7 @@
 {
+ "version": "0.2.0",
  "reference_date": "2021-11-19",
  "patients_csv": 1163,
- "patients_fhir": 555,
  "alive_on_reference": 1000,
  "rules": {
   "diabetes_hba1c": {
@@ -9,51 +9,640 @@
    "gap_open": 5,
    "gap_rate": 0.08333333333333333
   },
+  "diabetes_hba1c_control": {
+   "applies": 55,
+   "gap_open": 0,
+   "gap_rate": 0.0
+  },
+  "diabetes_kidney": {
+   "applies": 60,
+   "gap_open": 6,
+   "gap_rate": 0.1
+  },
   "hypertension_bp": {
    "applies": 252,
    "gap_open": 3,
    "gap_rate": 0.011904761904761904
   },
+  "hypertension_control": {
+   "applies": 249,
+   "gap_open": 90,
+   "gap_rate": 0.3614457831325301
+  },
   "flu_65": {
    "applies": 156,
    "gap_open": 16,
    "gap_rate": 0.10256410256410256
+  },
+  "colorectal_50_75": {
+   "applies": 286,
+   "gap_open": 95,
+   "gap_rate": 0.3321678321678322
+  },
+  "depression_screen_12": {
+   "applies": 858,
+   "gap_open": 354,
+   "gap_rate": 0.4125874125874126
+  },
+  "bmi_adult": {
+   "applies": 776,
+   "gap_open": 126,
+   "gap_rate": 0.16237113402061856
   }
  },
- "fhir_with_components": {
-  "patients_compared": 555,
-  "applies_in_both": {
-   "diabetes_hba1c": 27,
-   "hypertension_bp": 129,
-   "flu_65": 68
+ "fault_study": {
+  "correct_reader": {
+   "diabetes_hba1c": {
+    "applies": 27,
+    "false_gap": 0,
+    "missed_gap": 0,
+    "applicability_changed": 0
+   },
+   "diabetes_hba1c_control": {
+    "applies": 23,
+    "false_gap": 0,
+    "missed_gap": 0,
+    "applicability_changed": 0
+   },
+   "diabetes_kidney": {
+    "applies": 27,
+    "false_gap": 0,
+    "missed_gap": 0,
+    "applicability_changed": 0
+   },
+   "hypertension_bp": {
+    "applies": 129,
+    "false_gap": 0,
+    "missed_gap": 0,
+    "applicability_changed": 0
+   },
+   "hypertension_control": {
+    "applies": 126,
+    "false_gap": 0,
+    "missed_gap": 0,
+    "applicability_changed": 0
+   },
+   "flu_65": {
+    "applies": 68,
+    "false_gap": 0,
+    "missed_gap": 0,
+    "applicability_changed": 0
+   },
+   "colorectal_50_75": {
+    "applies": 140,
+    "false_gap": 0,
+    "missed_gap": 0,
+    "applicability_changed": 0
+   },
+   "depression_screen_12": {
+    "applies": 432,
+    "false_gap": 0,
+    "missed_gap": 0,
+    "applicability_changed": 0
+   },
+   "bmi_adult": {
+    "applies": 385,
+    "false_gap": 0,
+    "missed_gap": 0,
+    "applicability_changed": 0
+   }
   },
-  "disagreements": {
-   "diabetes_hba1c": 0,
-   "hypertension_bp": 0,
-   "flu_65": 0
-  },
-  "false_gaps_vs_csv": {
-   "diabetes_hba1c": 0,
-   "hypertension_bp": 0,
-   "flu_65": 0
+  "faults": {
+   "code_only": {
+    "by_rule": {
+     "diabetes_hba1c": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_hba1c_control": {
+      "applies": 23,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_kidney": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_bp": {
+      "applies": 129,
+      "false_gap": 126,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_control": {
+      "applies": 126,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 126
+     },
+     "flu_65": {
+      "applies": 68,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "colorectal_50_75": {
+      "applies": 140,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "depression_screen_12": {
+      "applies": 432,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "bmi_adult": {
+      "applies": 385,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     }
+    },
+    "errors": 252,
+    "detected": true,
+    "rules_affected": [
+     "hypertension_bp",
+     "hypertension_control"
+    ]
+   },
+   "ignore_abatement": {
+    "by_rule": {
+     "diabetes_hba1c": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_hba1c_control": {
+      "applies": 23,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_kidney": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_bp": {
+      "applies": 129,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_control": {
+      "applies": 126,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "flu_65": {
+      "applies": 68,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "colorectal_50_75": {
+      "applies": 140,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "depression_screen_12": {
+      "applies": 432,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "bmi_adult": {
+      "applies": 385,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     }
+    },
+    "errors": 0,
+    "detected": false,
+    "rules_affected": []
+   },
+   "local_dates": {
+    "by_rule": {
+     "diabetes_hba1c": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_hba1c_control": {
+      "applies": 23,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_kidney": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_bp": {
+      "applies": 129,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_control": {
+      "applies": 126,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "flu_65": {
+      "applies": 68,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "colorectal_50_75": {
+      "applies": 140,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "depression_screen_12": {
+      "applies": 432,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "bmi_adult": {
+      "applies": 385,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     }
+    },
+    "errors": 0,
+    "detected": false,
+    "rules_affected": []
+   },
+   "first_coding_only": {
+    "by_rule": {
+     "diabetes_hba1c": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_hba1c_control": {
+      "applies": 23,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_kidney": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_bp": {
+      "applies": 129,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_control": {
+      "applies": 126,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "flu_65": {
+      "applies": 68,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "colorectal_50_75": {
+      "applies": 140,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "depression_screen_12": {
+      "applies": 432,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "bmi_adult": {
+      "applies": 385,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     }
+    },
+    "errors": 0,
+    "detected": false,
+    "rules_affected": []
+   },
+   "no_period": {
+    "by_rule": {
+     "diabetes_hba1c": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_hba1c_control": {
+      "applies": 23,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_kidney": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_bp": {
+      "applies": 129,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_control": {
+      "applies": 126,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "flu_65": {
+      "applies": 68,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "colorectal_50_75": {
+      "applies": 140,
+      "false_gap": 88,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "depression_screen_12": {
+      "applies": 432,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "bmi_adult": {
+      "applies": 385,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     }
+    },
+    "errors": 88,
+    "detected": true,
+    "rules_affected": [
+     "colorectal_50_75"
+    ]
+   },
+   "no_values": {
+    "by_rule": {
+     "diabetes_hba1c": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_hba1c_control": {
+      "applies": 23,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 23
+     },
+     "diabetes_kidney": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_bp": {
+      "applies": 129,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_control": {
+      "applies": 126,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 126
+     },
+     "flu_65": {
+      "applies": 68,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "colorectal_50_75": {
+      "applies": 140,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "depression_screen_12": {
+      "applies": 432,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "bmi_adult": {
+      "applies": 385,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     }
+    },
+    "errors": 149,
+    "detected": true,
+    "rules_affected": [
+     "diabetes_hba1c_control",
+     "hypertension_control"
+    ]
+   },
+   "string_values": {
+    "by_rule": {
+     "diabetes_hba1c": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "diabetes_hba1c_control": {
+      "applies": 23,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 23
+     },
+     "diabetes_kidney": {
+      "applies": 27,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_bp": {
+      "applies": 129,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "hypertension_control": {
+      "applies": 126,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 126
+     },
+     "flu_65": {
+      "applies": 68,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "colorectal_50_75": {
+      "applies": 140,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "depression_screen_12": {
+      "applies": 432,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     },
+     "bmi_adult": {
+      "applies": 385,
+      "false_gap": 0,
+      "missed_gap": 0,
+      "applicability_changed": 0
+     }
+    },
+    "errors": 149,
+    "detected": true,
+    "rules_affected": [
+     "diabetes_hba1c_control",
+     "hypertension_control"
+    ]
+   }
   }
  },
- "fhir_code_only": {
-  "patients_compared": 555,
-  "applies_in_both": {
-   "diabetes_hba1c": 27,
-   "hypertension_bp": 129,
-   "flu_65": 68
+ "patients_fhir": 555,
+ "spec_ambiguity": {
+  "calendar_year_window": {
+   "diabetes_hba1c": {
+    "applies": 60,
+    "gap_open": 8,
+    "gap_rate": 0.13333333333333333
+   },
+   "diabetes_hba1c_control": {
+    "applies": 52,
+    "gap_open": 0,
+    "gap_rate": 0.0
+   },
+   "diabetes_kidney": {
+    "applies": 60,
+    "gap_open": 9,
+    "gap_rate": 0.15
+   },
+   "hypertension_bp": {
+    "applies": 252,
+    "gap_open": 19,
+    "gap_rate": 0.07539682539682539
+   },
+   "hypertension_control": {
+    "applies": 233,
+    "gap_open": 85,
+    "gap_rate": 0.3648068669527897
+   },
+   "flu_65": {
+    "applies": 156,
+    "gap_open": 29,
+    "gap_rate": 0.1858974358974359
+   },
+   "colorectal_50_75": {
+    "applies": 286,
+    "gap_open": 95,
+    "gap_rate": 0.3321678321678322
+   },
+   "depression_screen_12": {
+    "applies": 858,
+    "gap_open": 396,
+    "gap_rate": 0.46153846153846156
+   },
+   "bmi_adult": {
+    "applies": 776,
+    "gap_open": 184,
+    "gap_rate": 0.23711340206185566
+   }
   },
-  "disagreements": {
-   "diabetes_hba1c": 0,
-   "hypertension_bp": 126,
-   "flu_65": 0
-  },
-  "false_gaps_vs_csv": {
-   "diabetes_hba1c": 0,
-   "hypertension_bp": 126,
-   "flu_65": 0
+  "reference_date_minus_90_days": {
+   "diabetes_hba1c": {
+    "applies": 60,
+    "gap_open": 4,
+    "gap_rate": 0.06666666666666667
+   },
+   "diabetes_hba1c_control": {
+    "applies": 56,
+    "gap_open": 0,
+    "gap_rate": 0.0
+   },
+   "diabetes_kidney": {
+    "applies": 60,
+    "gap_open": 5,
+    "gap_rate": 0.08333333333333333
+   },
+   "hypertension_bp": {
+    "applies": 249,
+    "gap_open": 6,
+    "gap_rate": 0.024096385542168676
+   },
+   "hypertension_control": {
+    "applies": 243,
+    "gap_open": 82,
+    "gap_rate": 0.3374485596707819
+   },
+   "flu_65": {
+    "applies": 151,
+    "gap_open": 16,
+    "gap_rate": 0.10596026490066225
+   },
+   "colorectal_50_75": {
+    "applies": 288,
+    "gap_open": 95,
+    "gap_rate": 0.3298611111111111
+   },
+   "depression_screen_12": {
+    "applies": 854,
+    "gap_open": 340,
+    "gap_rate": 0.3981264637002342
+   },
+   "bmi_adult": {
+    "applies": 772,
+    "gap_open": 128,
+    "gap_rate": 0.16580310880829016
+   }
   }
  }
 }

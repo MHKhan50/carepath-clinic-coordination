@@ -1,11 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "carepath"
-version = "0.1.0"
-description = "Care-gap lists for clinic coordination from CSV or FHIR R4, with a cross-check between readers"
-requires-python = ">=3.9"
-dependencies = []
+version = "0.2.0"
+description = "Care-gap lists from CSV or FHIR R4, with differential testing of FHIR readers and a reader-fault catalogue"
+readme = "README.md"
+requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "Muzammal Hussain"}]
+dependencies = []
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.7", "numpy>=1.24"]
+dev = ["pytest>=7.4", "ruff>=0.6", "matplotlib>=3.7", "numpy>=1.24"]
+
+[project.scripts]
+carepath = "carepath.run:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

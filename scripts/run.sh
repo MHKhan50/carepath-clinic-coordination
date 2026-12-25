@@ -1,7 +1,7 @@
 #!/bin/bash
-# Downloads the Synthea sample data (synthetic patients; ~150 MB, not committed), runs tests and the cross-check.
-set -e
+# Installs the package, runs the tests, downloads the Synthea sample (not committed) and runs the study (< 2 min).
+set -euo pipefail
 cd "$(dirname "$0")/.."
-python3 -m pip install --user -q pytest
-PYTHONPATH=src python3 -m pytest -q
-PYTHONPATH=src python3 -m carepath.run
+python3 -m pip install -q -e ".[dev]"
+python3 -m pytest -q
+carepath --data data --out results --figures figures

@@ -1,4 +1,5 @@
-"""Gap rates on the CSV export, and agreement of the CSV and FHIR readers on the patients present in both."""
+"""Care-gap rates on the CSV export, agreement of the CSV and FHIR readers, a reader-fault study, and the effect of
+two ambiguities in the measure specification (look-back window and reference date)."""
 
 from __future__ import annotations
 
@@ -7,9 +8,11 @@ import csv
 import json
 import subprocess
 import zipfile
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
+from . import __version__
+from .faults import fault_study
 from .readers import read_csv, read_fhir
 from .rules import RULES, gaps
 
@@ -28,51 +31,49 @@ def fetch(root: str) -> Path:
     return base
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser()
+def gap_rates(recs, ref: date, window: int = 365) -> dict:
+    G = [gaps(r, ref, window) for r in recs.values()]
+    out = {}
+    for rule in RULES:
+        app = [g[rule] for g in G if g[rule] is not None]
+        out[rule] = {"applies": len(app), "gap_open": int(sum(app)), "gap_rate": sum(app) / len(app) if app else None}
+    return out
+
+
+def main(argv=None) -> dict:
+    ap = argparse.ArgumentParser(prog="carepath", description=__doc__)
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="results")
+    ap.add_argument("--figures", default="figures")
+    ap.add_argument("--version", action="version", version=__version__)
     a = ap.parse_args(argv)
     base = fetch(a.data)
-    # Reference date: the last encounter in the export ("today" for the clinic).
-    ref = max(date.fromisoformat(r["START"][:10]) for r in csv.DictReader(open(base / "csv" / "encounters.csv")))
+    with open(base / "csv" / "encounters.csv") as fh:
+        ref = max(date.fromisoformat(r["START"][:10]) for r in csv.DictReader(fh))  # "today" for the clinic
     C = read_csv(base / "csv")
-    F = read_fhir(base / "fhir")
-    Fn = read_fhir(base / "fhir", components=False)
-    G = {p: gaps(r, ref) for p, r in C.items()}
+    rates = gap_rates(C, ref)
     res = {
+        "version": __version__,
         "reference_date": ref.isoformat(),
         "patients_csv": len(C),
-        "patients_fhir": len(F),
         "alive_on_reference": sum(1 for r in C.values() if not (r.death and r.death <= ref)),
-        "rules": {},
+        "rules": rates,
+        "fault_study": fault_study(C, base / "fhir", ref),
+        "patients_fhir": len(read_fhir(base / "fhir")),
+        "spec_ambiguity": {
+            "calendar_year_window": gap_rates(C, ref, (ref - date(ref.year, 1, 1)).days + 1),
+            "reference_date_minus_90_days": gap_rates(C, ref - timedelta(days=90)),
+        },
     }
-    for rule in RULES:
-        app = [g[rule] for g in G.values() if g[rule] is not None]
-        res["rules"][rule] = {
-            "applies": len(app),
-            "gap_open": int(sum(app)),
-            "gap_rate": sum(app) / len(app) if app else None,
-        }
-    both = sorted(set(C) & set(F))
-    for name, FF in (("fhir_with_components", F), ("fhir_code_only", Fn)):
-        dis = {r: [] for r in RULES}
-        for p in both:
-            gc, gf = gaps(C[p], ref), gaps(FF[p], ref)
-            for r in RULES:
-                if gc[r] != gf[r]:
-                    dis[r].append(p)
-        res[name] = {
-            "patients_compared": len(both),
-            "applies_in_both": {r: sum(1 for p in both if gaps(C[p], ref)[r] is not None) for r in RULES},
-            "disagreements": {r: len(v) for r, v in dis.items()},
-            "false_gaps_vs_csv": {
-                r: sum(1 for p in v if gaps(FF[p], ref)[r] and not gaps(C[p], ref)[r]) for r, v in dis.items()
-            },
-        }
-    Path(a.out).mkdir(exist_ok=True)
-    Path(a.out, "summary.json").write_text(json.dumps(res, indent=1))
-    print(json.dumps(res, indent=1))
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "summary.json").write_text(json.dumps(res, indent=1))
+    from .report import figures, markdown
+
+    (out / "summary.md").write_text(markdown(res))
+    figures(res, Path(a.figures))
+    print((out / "summary.md").read_text())
+    return res
 
 
 if __name__ == "__main__":
